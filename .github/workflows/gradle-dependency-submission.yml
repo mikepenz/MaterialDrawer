@@ -12,9 +12,9 @@ jobs:
       contents: write
     steps:
       - name: 'Checkout Repository'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'zulu'
           java-version: |
@@ -26,7 +26,7 @@ jobs:
         run: mkdir -p ~/.gradle ; cp .github/ci-gradle.properties ~/.gradle/gradle.properties
 
       - name: Checkout Gradle Build Cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.gradle/caches
@@ -37,8 +37,7 @@ jobs:
             gradle-${{ runner.os }}-
 
       - name: Submit Dependency Graph
-        uses: mikepenz/gradle-dependency-submission@main
+        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
-          gradle-build-module: :app
-          gradle-build-configuration: debugCompileClasspath
-          sub-module-mode: INDIVIDUAL_DEEP
+          dependency-graph-include-projects: ':app'
+          dependency-graph-include-configurations: 'debugCompileClasspath'
